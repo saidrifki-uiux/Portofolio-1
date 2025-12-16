@@ -1,0 +1,126 @@
+.nav {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(10, 10, 12, 0.65);
+  backdrop-filter: blur(18px);
+  border-radius: 40px;
+  padding: 12px 32px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  z-index: 99;
+  border: 1px solid rgba(255, 37, 64, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  position: relative;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  color: #ff6a88;
+}
+
+.nav-link.active {
+  color: #ff2540;
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff2540, #ff5074);
+  border-radius: 2px;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+/* Jika menggunakan li (sesuai kode awal) */
+.nav li {
+  list-style: none;
+}
+
+.nav li a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 0;
+  position: relative;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.nav li:hover a {
+  color: #ff6a88;
+}
+
+.nav li.active a {
+  color: #ff2540;
+}
+
+.nav li.active a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff2540, #ff5074);
+  border-radius: 2px;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav {
+    gap: 24px;
+    padding: 10px 24px;
+    top: 15px;
+  }
+  
+  .nav-link,
+  .nav li a {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    gap: 16px;
+    padding: 8px 20px;
+    top: 10px;
+  }
+  
+  .nav-link,
+  .nav li a {
+    font-size: 13px;
+  }
+}

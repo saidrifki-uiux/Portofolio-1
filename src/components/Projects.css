@@ -1,0 +1,254 @@
+/* BASE */
+.projects {
+  padding: 100px 16px;
+  background: #050507;
+  color: #fff;
+}
+
+.wrap {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* TITLE */
+.title {
+  font-size: 44px;
+  margin-bottom: 40px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.title::after {
+  content: "";
+  display: block;
+  margin: 14px auto 0;
+  width: 70px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ff0033, #ff6a88);
+}
+
+/* GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* CARD */
+.card {
+  position: relative;
+  background: rgba(255, 255, 255, .04);
+  border-radius: 18px;
+  padding: 16px;
+  backdrop-filter: blur(30px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .6);
+  transition: .35s ease;
+  cursor: pointer;
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+/* GLOW BORDER */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #ff0033, #ff6a88, #ff0033);
+  z-index: -1;
+  opacity: 0;
+  transition: .3s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* THUMB */
+.thumb {
+  height: 170px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  background: linear-gradient(120deg, #ff0033, #ff6a88, #ff0033);
+  background-size: 250% 250%;
+  animation: gradmove 5s ease infinite;
+}
+
+/* GRADIENT LOOP */
+@keyframes gradmove {
+  0% { background-position: 0% 50% }
+  50% { background-position: 100% 50% }
+  100% { background-position: 0% 50% }
+}
+
+/* TEXT */
+.card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.card p {
+  color: #cfcfcf;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 34px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(10px);
+  }
+}
+
+.modal-box {
+  background: rgba(14, 14, 18, 0.95);
+  padding: 40px;
+  border-radius: 24px;
+  max-width: 520px;
+  width: 90%;
+  color: #fff;
+  position: relative;
+  border: 1px solid rgba(255, 37, 64, 0.2);
+  box-shadow: 
+    0 40px 80px rgba(0, 0, 0, 0.8),
+    0 0 100px rgba(255, 0, 51, 0.2);
+  animation: modalSlideUp 0.4s ease-out;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-box h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: #ff6a88;
+  text-shadow: 0 0 20px rgba(255, 0, 51, 0.3);
+}
+
+.modal-box > p:first-of-type {
+  color: #aaa;
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.modal-box > p:last-of-type {
+  color: #bbb;
+  line-height: 1.7;
+  font-size: 16px;
+  margin-top: 16px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  border-left: 3px solid #ff0033;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  font-size: 22px;
+  opacity: 0.7;
+  color: #ff6a88;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 106, 136, 0.3);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close:hover {
+  opacity: 1;
+  background: rgba(255, 106, 136, 0.1);
+  transform: rotate(90deg);
+}
+
+/* Responsive Modal */
+@media (max-width: 600px) {
+  .modal-box {
+    padding: 30px 24px;
+    width: 95%;
+  }
+  
+  .modal-box h2 {
+    font-size: 26px;
+  }
+  
+  .modal-box > p:first-of-type {
+    font-size: 16px;
+  }
+  
+  .modal-box > p:last-of-type {
+    font-size: 15px;
+    padding: 16px;
+  }
+}

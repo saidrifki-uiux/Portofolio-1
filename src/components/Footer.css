@@ -1,0 +1,232 @@
+/* components/Footer.css */
+.footer {
+  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+  color: white;
+  padding: 80px 24px 40px;
+  border-top: 1px solid rgba(255, 37, 64, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow effect */
+.footer::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 37, 64, 0.15) 0%, transparent 70%);
+  filter: blur(60px);
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Main Brand */
+.footer-brand {
+  text-align: center;
+  margin-bottom: 60px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-title {
+  color: #ff2540;
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 20px rgba(255, 37, 64, 0.3);
+}
+
+.footer-tagline {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* Links Sections */
+.footer-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-section {
+  text-align: center;
+}
+
+.section-title {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff2540, transparent);
+}
+
+.links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.footer-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 48px;
+}
+
+.footer-link:hover {
+  color: #ff2540;
+  background: rgba(255, 37, 64, 0.1);
+  border-color: rgba(255, 37, 64, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 37, 64, 0.2);
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 30px;
+}
+
+.copyright {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .footer {
+    padding: 60px 20px 30px;
+  }
+  
+  .footer-sections {
+    gap: 40px;
+  }
+  
+  .footer-title {
+    font-size: 36px;
+  }
+  
+  .footer-tagline {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-sections {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+  
+  .links-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  
+  .footer-title {
+    font-size: 32px;
+  }
+  
+  .footer-brand {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 50px 16px 24px;
+  }
+  
+  .footer-title {
+    font-size: 28px;
+  }
+  
+  .footer-tagline {
+    font-size: 15px;
+  }
+  
+  .section-title {
+    font-size: 18px;
+  }
+  
+  .footer-link {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer {
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.footer-brand {
+  animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+.footer-section:nth-child(1) {
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.footer-section:nth-child(2) {
+  animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.footer-bottom {
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
